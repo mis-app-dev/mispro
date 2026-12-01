@@ -15,6 +15,9 @@ use Illuminate\Support\Facades\Validator;
 
 class RegistrationController extends Controller
 {
+    /** First grade of Elementary, Middle and High School: the only grades a New student can join. */
+    private const FIRST_GRADES = ['1', '7', '10'];
+
     protected $auditTrail;
     protected $registrationService;
 
@@ -378,6 +381,20 @@ class RegistrationController extends Controller
         
         if ($validated['citizenship'] === 'Indonesia') {
             $validated['country'] = 'Indonesia';
+        }
+
+        // A student new to the school who joins Elementary, Middle or High School after
+        // its first grade (1, 7, 10) is a transferee. ECP grades are not restricted.
+        if ($validated['student_status'] === 'New') {
+            $grade = DB::table('classes')->where('class_id', $validated['class_id'])->value('grade');
+
+            if (!in_array((string) $grade, self::FIRST_GRADES, true) && ctype_digit((string) $grade)) {
+                return response()->json([
+                    'success' => false,
+                    // Message only (no "errors" list): the form shows it as an alert.
+                    'message' => "A new student can only join grade 1, 7 or 10. A student joining grade {$grade} from another school must be registered as Transferee.",
+                ], 422);
+            }
         }
 
         try {

@@ -6,6 +6,7 @@ import StatusConfirmationPopup from '../../Molecules/PopUp/PopUpRegis/StatusConf
 import styles from './Registration.module.css';
 import SearchBar from '../../Molecules/SearchBar/SearchBar';
 import editPenIcon from '../../../assets/edit_pen_icon.svg';
+import openIcon from '../../../assets/open.svg';
 import ColumnHeader from '../../Molecules/ColumnHeader/ColumnHeader';
 import Button from '../../Atoms/Button/Button';
 import ResetFilterButton from '../../Atoms/ResetFilterButton/ResetFilterButton';
@@ -21,11 +22,10 @@ const RegistrationRow = ({ registration, onRowClick, onStatusClick }) => {
   const statusStyle =
     status === 'confirmed' ? styles.statusConfirmed : styles.statusCancelled;
 
+  // The row itself is not clickable, so the text (name, registration ID) can be selected
+  // and copied. "Open" next to "Edit" opens the registration.
   return (
-    <div
-      className={styles.registrationDataRow}
-      onClick={() => onRowClick(registration)}
-    >
+    <div className={styles.registrationDataRow}>
       <div className={styles.tableCell}>
         {new Date(registration.registration_date).toLocaleDateString('id-ID', {
           day: 'numeric',
@@ -44,17 +44,31 @@ const RegistrationRow = ({ registration, onRowClick, onStatusClick }) => {
         {registration.student_status || 'New'}
       </div>
 
-      <div className={styles.tableCell}>
-        <div
-          className={styles.tableEditButton}
-          onClick={(e) => {
-            e.stopPropagation();
-            onStatusClick(registration);
-          }}
+      <div className={`${styles.tableCell} ${styles.actionCell}`}>
+        <button
+          type='button'
+          className={styles.iconButton}
+          title='Open'
+          aria-label='Open'
+          onClick={() => onRowClick(registration)}
         >
-          <span className={styles.editButtonText}>Edit</span>
-          <img src={editPenIcon} alt='Edit' className={styles.editButtonIcon} />
-        </div>
+          <span
+            className={styles.blueIcon}
+            style={{ WebkitMaskImage: `url(${openIcon})`, maskImage: `url(${openIcon})` }}
+          />
+        </button>
+        <button
+          type='button'
+          className={styles.iconButton}
+          title='Edit'
+          aria-label='Edit'
+          onClick={() => onStatusClick(registration)}
+        >
+          <span
+            className={styles.blueIcon}
+            style={{ WebkitMaskImage: `url(${editPenIcon})`, maskImage: `url(${editPenIcon})` }}
+          />
+        </button>
       </div>
     </div>
   );

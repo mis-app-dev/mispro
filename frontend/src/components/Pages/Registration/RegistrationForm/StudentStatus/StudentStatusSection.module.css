@@ -397,3 +397,13 @@
 .topItemHighlight:hover {
   background-color: var(--main-accent);
 }
+.statusNotice {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-left: 4px solid #5f84fe;
+  background: #eef2ff;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  line-height: 1.4;
+  color: #1f2937;
+}

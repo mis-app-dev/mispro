@@ -74,6 +74,7 @@
 .studentDataRow {
   display: grid;
   grid-template-columns:
+    minmax(90px, 0.5fr)
     minmax(107.97px, 1fr)
     minmax(150px, 1fr)
     minmax(200px, 1fr)
@@ -90,7 +91,6 @@
   border-top: none;
   border-bottom: 1px solid var(--main-grey);
   min-height: 100px;
-  cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
@@ -196,4 +196,35 @@
   height: 24px;
   width: 24px;
   position: relative;
+}
+.openButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.openButton:hover {
+  background-color: rgba(95, 132, 254, 0.12);
+}
+
+/* The SVG is used as a mask, so the icon takes the blue accent color. */
+.blueIcon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: var(--main-accent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }

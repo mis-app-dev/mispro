@@ -16,6 +16,7 @@ import Logbook from '../components/Pages/Logbook/Logbook.js';
 import Guestbook from '../components/Pages/Guestbook/Guestbook.js';
 import Users from '../components/Pages/Users/Users.js';
 import Section from '../components/Pages/Section/Section.js';
+import DataQuality from '../components/Pages/DataQuality/DataQuality.js';
 
 import ProtectedRoute from './ProtectedRoute';
 
@@ -143,6 +144,18 @@ const appRoutes = [
         <MainLayout>
           <RegistrarAccess>
             <Section />
+          </RegistrarAccess>
+        </MainLayout>
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: '/Data-Quality',
+    element: (
+      <ProtectedRoute>
+        <MainLayout>
+          <RegistrarAccess>
+            <DataQuality />
           </RegistrarAccess>
         </MainLayout>
       </ProtectedRoute>

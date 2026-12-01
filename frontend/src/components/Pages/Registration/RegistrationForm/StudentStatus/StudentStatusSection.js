@@ -13,8 +13,16 @@ const StudentStatusSection = ({
   errors,
   forceError,
   onClearForm,
+  currentStatus,
+  statusNotice,
 }) => {
   const [status, setStatus] = useState('');
+
+  // Follow a status the form sets by itself (New switched to Transferee for a grade
+  // that is not the first grade of its level), without clearing the form.
+  useEffect(() => {
+    if (currentStatus) setStatus(currentStatus);
+  }, [currentStatus]);
   const [statusOptions, setStatusOptions] = useState([]);
   const [studentSearch, setStudentSearch] = useState('');
   const [searchResults, setSearchResults] = useState({ new: [], old: [] });
@@ -359,6 +367,9 @@ const StudentStatusSection = ({
               <span className={styles.noteWarningBold}>undone</span>
               <span>.</span>
             </div>
+            {statusNotice && (
+              <div className={styles.statusNotice}>{statusNotice}</div>
+            )}
           </div>
         </div>
       </div>

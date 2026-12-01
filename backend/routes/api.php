@@ -15,6 +15,7 @@ use App\Http\Controllers\MasterDataController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\StudentsSyncController;
+use App\Http\Controllers\DataQualityController;
 
 Route::middleware('throttle:login')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
@@ -96,6 +97,13 @@ Route::middleware(['auth:sanctum', 'lifetime', 'role:admin,registrar,head_regist
 
 Route::middleware(['auth:sanctum', 'lifetime', 'role:admin,registrar,head_registrar'])->group(function () {
     Route::get('/analytics', [AnalyticsController::class, 'index']);
+});
+
+Route::middleware(['auth:sanctum', 'lifetime', 'role:admin,registrar,head_registrar'])->prefix('data-quality')->group(function () {
+    Route::get('/', [DataQualityController::class, 'index']);
+    Route::post('/ignore', [DataQualityController::class, 'ignore']);
+    Route::delete('/ignore/{id}', [DataQualityController::class, 'unignore']);
+    Route::post('/enrollments/{enrollmentId}/transferee', [DataQualityController::class, 'changeToTransferee']);
 });
 
 Route::prefix('v1/sync')->middleware(['sync.key', 'throttle:60,1'])->group(function () {

@@ -9,6 +9,7 @@ import registrationIcon from '../../../assets/Registration_icon.svg';
 import usersIcon from '../../../assets/User_icon.svg';
 import analyticsIcon from '../../../assets/analytics.png';
 import sectionIcon from '../../../assets/Homeroom-List_icon.svg';
+import dataQualityIcon from '../../../assets/Circle-Gear_icon.svg';
 
 import './SidebarMenu.css';
 
@@ -20,14 +21,18 @@ const allMenus = [
   { to: '/students', icon: studentIcon, label: 'Student List' },
   { to: '/Logbook', icon: logbookIcon, label: 'Logbook' },
   { to: '/Section', icon: sectionIcon, label: 'Section' },
+  { to: '/Data-Quality', icon: dataQualityIcon, label: 'Data Quality' },
   { to: '/Users', icon: usersIcon, label: 'Users' },
 ];
 
 const SidebarMenu = ({ isOpen, onClose }) => {
-  const { isAdmin } = useAuth();
+  const { isAdmin, isRegistrar } = useAuth();
   const asideRef = useRef(null);
 
   const filteredMenus = allMenus.filter((menu) => {
+    if (menu.to === '/Data-Quality') {
+      return isAdmin() || isRegistrar();
+    }
     if (menu.to === '/Users') {
       return isAdmin();
     }

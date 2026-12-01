@@ -18,6 +18,9 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
 gsap.registerPlugin(ScrollToPlugin);
 
+// First grade of Elementary, Middle and High School.
+const FIRST_GRADES = ["1", "7", "10"];
+
 const RegistrationForm = () => {
   const location = useLocation();
   // eslint-disable-next-line
@@ -190,6 +193,32 @@ const RegistrationForm = () => {
     },
     [handleSectionDataChange]
   );
+
+  // A student new to the school who joins Elementary, Middle or High School after its
+  // first grade (1, 7, 10) is a transferee, so "New" switches to "Transferee" here.
+  // ECP grades (N, K1, K2) are not restricted. The backend enforces the same rule.
+  const [statusNotice, setStatusNotice] = useState("");
+  const selectedStatus = formSections.studentStatus?.student_status;
+  const selectedClassId = formSections.program?.class_id;
+
+  useEffect(() => {
+    if (selectedStatus !== "New" || !selectedClassId) return;
+
+    const grade = sharedData?.classes?.find(
+      (c) => String(c.class_id) === String(selectedClassId)
+    )?.grade;
+
+    if (grade && /^\d+$/.test(grade) && !FIRST_GRADES.includes(grade)) {
+      handleSectionDataChange("studentStatus", { student_status: "Transferee" });
+      setStatusNotice(
+        `Status changed to Transferee: a student new to the school who joins grade ${grade} is a transferee. Only grades 1, 7 and 10 take New students.`
+      );
+    }
+  }, [selectedStatus, selectedClassId, sharedData, handleSectionDataChange]);
+
+  useEffect(() => {
+    if (selectedStatus !== "Transferee") setStatusNotice("");
+  }, [selectedStatus]);
 
   const handleSelectOldStudent = (latestData) => {
 
@@ -391,6 +420,8 @@ const RegistrationForm = () => {
             errors={errors.studentStatus || {}}
             forceError={forceError.studentStatus || {}}
             onClearForm={handleClearFormOnStatusChange}
+            currentStatus={selectedStatus}
+            statusNotice={statusNotice}
           />
         </div>
         <div id="studentInfo">

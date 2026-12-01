@@ -135,6 +135,46 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+}
+
+.actionCell {
+  gap: 16px;
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.iconButton:hover {
+  background-color: rgba(95, 132, 254, 0.12);
+}
+
+/* The SVG is used as a mask, so the icon takes the blue accent color. */
+.blueIcon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: var(--main-accent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 .tableContainer {
@@ -152,8 +192,8 @@
     minmax(200px, 1fr)
     minmax(104px, 1fr)
     minmax(120px, 1fr)
-    minmax(100px, 1fr) 
-    minmax(100px, 1fr);
+    minmax(100px, 1fr)
+    minmax(120px, 1fr);
   border-bottom: 4px solid var(--main-grey);
 }
 
@@ -162,7 +202,6 @@
   border-bottom: 1px solid var(--main-grey);
   border-top: none;
   min-height: 60px;
-  cursor: pointer;
   transition: background-color 0.2s ease;
 }
 

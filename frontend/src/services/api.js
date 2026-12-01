@@ -603,3 +603,25 @@ export const fetchAuthenticatedImage = async (url) => {
     return null;
   }
 };
+
+// Data Quality
+export const getDataQuality = (schoolYearId) => {
+  const params = new URLSearchParams();
+  if (schoolYearId) params.append('school_year_id', schoolYearId);
+  return apiFetch(`/data-quality?${params.toString()}`);
+};
+
+export const ignoreDataQualityIssue = ({ student_id, rule, value, reason }) =>
+  apiFetch('/data-quality/ignore', {
+    method: 'POST',
+    body: JSON.stringify({ student_id, rule, value, reason }),
+  });
+
+export const unignoreDataQualityIssue = (id) =>
+  apiFetch(`/data-quality/ignore/${id}`, { method: 'DELETE' });
+
+export const changeEnrollmentToTransferee = (enrollmentId) =>
+  apiFetch(`/data-quality/enrollments/${enrollmentId}/transferee`, {
+    method: 'POST',
+    body: JSON.stringify({}),
+  });

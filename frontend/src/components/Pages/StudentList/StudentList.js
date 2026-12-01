@@ -7,6 +7,7 @@ import Pagination from "../../Molecules/Pagination/Pagination";
 import ColumnHeader from "../../Molecules/ColumnHeader/ColumnHeader";
 import placeholder from "../../../assets/user.svg";
 import infoIcon from "../../../assets/info_icon.svg";
+import openIcon from "../../../assets/open.svg";
 import ResetFilterButton from "../../Atoms/ResetFilterButton/ResetFilterButton";
 import AutoGraduatePopup from "../../Molecules/PopUp/PopUpAutoGraduate/PopUpAutoGraduate";
 import { getCurrentSchoolYearStr } from "../../../utils/schoolYear";
@@ -15,7 +16,7 @@ import useAuth from "../../../hooks/useAuth";
 const ITEMS_PER_PAGE = 25;
 
 // ===================== ROW =====================
-const StudentRow = ({ student, onClick }) => {
+const StudentRow = ({ student, onOpen }) => {
   const enrollmentStyle =
     student.enrollment_status === "ACTIVE" ? styles.active : styles.status;
 
@@ -31,7 +32,24 @@ const StudentRow = ({ student, onClick }) => {
   }, [student.photo_url]);
 
   return (
-    <div className={styles.studentDataRow} onClick={onClick}>
+    // The row itself is not clickable, so the name and ID can be selected and copied.
+    // "Open" in the first column opens the profile.
+    <div className={styles.studentDataRow}>
+      <div className={styles.tableCell}>
+        <button
+          type="button"
+          className={styles.openButton}
+          title="Open"
+          aria-label="Open"
+          onClick={onOpen}
+        >
+          <span
+            className={styles.blueIcon}
+            style={{ WebkitMaskImage: `url(${openIcon})`, maskImage: `url(${openIcon})` }}
+          />
+        </button>
+      </div>
+
       <div className={styles.tableCell}>
         <img
           src={photoSrc}
@@ -367,6 +385,8 @@ const StudentList = () => {
 
         <div className={styles.tableContainer}>
           <div className={styles.tableHeaderGrid}>
+            <ColumnHeader title="Action" />
+
             <ColumnHeader
               title="Photo"
               hasSort={true}
@@ -479,7 +499,7 @@ const StudentList = () => {
                 <StudentRow
                   key={student.id}
                   student={student}
-                  onClick={() =>
+                  onOpen={() =>
                     navigate(`/students/${student.id}`, {
                       state: { fromList: true },
                     })
